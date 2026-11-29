@@ -27,7 +27,7 @@ check:
 fmt:
     cargo fmt
 
-# 运行 TUI 演示（例如 just demo --school-id 1 --pages 2 --with-comments）
+# 运行 TUI 演示（例如 just demo --pages 2 --with-comments）
 demo *args:
     cargo run --example tui -- {{args}}
 

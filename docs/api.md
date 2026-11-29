@@ -20,7 +20,7 @@
 
 ## 常用配置（默认值）
 
-`school_id: 1`、`tag_id: None`、`pages: 1`、`page_size: 20`、`with_top: true`、`with_comments: false`、`all_comment_pages: true`、`max_comment_pages: 20`、`max_child_comment_pages: 20`、`skip_invalid: false`、`delay: 500ms`、`max_retries: 2`、`timeout: 15s`。
+`school_id: 3`（北方工业大学）、`tag_id: None`、`pages: 1`、`page_size: 20`、`with_top: true`、`with_comments: false`、`all_comment_pages: true`、`max_comment_pages: 20`、`max_child_comment_pages: 20`、`skip_invalid: false`、`delay: 500ms`、`max_retries: 2`、`timeout: 15s`。
 
 `endpoints.api_base` 默认 `https://xiaoyuancat.com/api/v1`，一般不用改。
 

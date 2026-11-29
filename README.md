@@ -15,9 +15,7 @@ xym-reader = { git = "https://github.com/open-ncut/xym-reader.git", branch = "ma
 use xym_reader::{SyncConfig, XymClient};
 
 fn main() -> xym_reader::Result<()> {
-    let mut config = SyncConfig::default();
-    config.school_id = 1; // 可先用 fetch_schools() 查真实 id
-    let client = XymClient::new(config)?;
+    let client = XymClient::new(SyncConfig::default())?; // 默认北方工业大学 (school_id = 3)
     let posts = client.fetch()?;
     println!("拉到 {} 条帖子", posts.len());
     Ok(())
@@ -32,8 +30,8 @@ fn main() -> xym_reader::Result<()> {
 
 ## 演示与开发
 
-运行内置终端阅读器：`just demo --school-id 1 --pages 2 --with-comments`
+运行内置终端阅读器：`just demo --pages 2 --with-comments`
 
-其他示例：`cargo run --example fetch -- --school-id 1`、`cargo run --example detail -- --post-id 383848`、`cargo run --example meta -- 1`。
+其他示例：`cargo run --example fetch`、`cargo run --example detail -- --post-id 383848`、`cargo run --example meta -- 3`。
 
 常用命令：`just test` 测试、`just check` 格式与检查、`just build` 构建。
