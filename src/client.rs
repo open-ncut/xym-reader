@@ -17,6 +17,9 @@ use crate::model::{
 /// Default Campus Cat API root.
 pub const DEFAULT_API_BASE: &str = "https://xiaoyuancat.com/api/v1";
 
+/// Default school id: North China University of Technology (北方工业大学).
+pub const DEFAULT_SCHOOL_ID: u64 = 3;
+
 const SUBJECT_KIND_QUESTION: u8 = 1;
 const DEFAULT_BULK_PAGE_SIZE: usize = 100;
 const DEFAULT_HOT_PAGE_SIZE: usize = 30;
@@ -54,7 +57,8 @@ fn join_url(base: &str, path: &str) -> String {
 #[allow(clippy::struct_excessive_bools)]
 #[derive(Debug, Clone)]
 pub struct SyncConfig {
-    /// School to read. Obtain ids from [`XymClient::fetch_schools`].
+    /// School to read. Defaults to [`DEFAULT_SCHOOL_ID`] (`3`, North China University of Technology).
+    /// Obtain other ids from [`XymClient::fetch_schools`].
     pub school_id: u64,
     /// Optional tag filter for the timeline.
     pub tag_id: Option<u64>,
@@ -87,7 +91,7 @@ pub struct SyncConfig {
 impl Default for SyncConfig {
     fn default() -> Self {
         Self {
-            school_id: 1,
+            school_id: DEFAULT_SCHOOL_ID,
             tag_id: None,
             pages: NonZeroUsize::MIN,
             page_size: NonZeroUsize::new(20).unwrap_or(NonZeroUsize::MIN),
@@ -1566,6 +1570,12 @@ mod tests {
         assert_eq!(schools.len(), 3);
         assert_eq!(schools[2].name, "示例大学三");
         assert_eq!(reqs.lock().unwrap().len(), 2);
+    }
+
+    #[test]
+    fn default_config_targets_ncut() {
+        assert_eq!(SyncConfig::default().school_id, 3);
+        assert_eq!(DEFAULT_SCHOOL_ID, 3);
     }
 }
 
