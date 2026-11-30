@@ -1,5 +1,7 @@
 # xym-reader
 
+[![CI](https://github.com/open-ncut/xym-reader/actions/workflows/ci.yml/badge.svg)](https://github.com/open-ncut/xym-reader/actions/workflows/ci.yml)
+
 读取「校园喵」校园墙小程序帖子的 Rust 只读库。支持时间线、帖子详情、评论、话题、学校、板块和热榜，核心接口匿名可读、全明文。
 
 ## 添加依赖
