@@ -1353,7 +1353,7 @@ mod tests {
         assert_eq!(post.author_id, Some(1001));
         assert_eq!(post.topic_id, Some(920_001));
         assert_eq!(post.tags, vec!["示例话题"]);
-        assert!(post.images.is_empty());
+        assert_eq!(post.images, [] as [String; 0]);
         assert_eq!(post.comment_count, 2);
         assert_eq!(post.like_count, 1);
         assert_eq!(post.hot, 1);
@@ -1431,7 +1431,7 @@ mod tests {
             .unwrap()
             .into_post(1)
             .unwrap();
-        assert!(post.tags.is_empty());
+        assert_eq!(post.tags, [] as [String; 0]);
         assert_eq!(post.review_status, 3);
         assert_eq!(post.hot, 516);
     }
